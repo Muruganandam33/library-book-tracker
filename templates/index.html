@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Book Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">LIBRARY MANAGEMENT</p>
+                <h1>Library Book Tracker</h1>
+                <p class="subtitle">Keep track of books, availability and borrowing status.</p>
+            </div>
+            <div class="book-mark" aria-hidden="true">▤</div>
+        </header>
+
+        <section class="stats" aria-label="Book statistics">
+            <article class="stat-card"><span>Total books</span><strong id="totalCount">0</strong></article>
+            <article class="stat-card"><span>Available</span><strong id="availableCount">0</strong></article>
+            <article class="stat-card"><span>Issued</span><strong id="issuedCount">0</strong></article>
+        </section>
+
+        <section class="panel add-panel">
+            <div class="section-heading">
+                <div><p class="eyebrow">YOUR COLLECTION</p><h2>Add a book</h2></div>
+            </div>
+            <form id="addBookForm" class="book-form">
+                <label>Book title
+                    <input id="bookTitle" type="text" placeholder="Enter book title" maxlength="120" required>
+                </label>
+                <label>Author
+                    <input id="bookAuthor" type="text" placeholder="Enter author name" maxlength="100" required>
+                </label>
+                <button class="primary-btn" type="submit">＋ Add book</button>
+            </form>
+            <p id="message" class="message" role="status"></p>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading list-heading">
+                <div><p class="eyebrow">BOOK CATALOGUE</p><h2>All books</h2></div>
+                <span class="result-count" id="resultCount">0 books</span>
+            </div>
+            <div class="toolbar">
+                <input id="searchInput" type="search" placeholder="Search by title or author..." aria-label="Search books">
+                <select id="statusFilter" aria-label="Filter by status">
+                    <option value="all">All books</option>
+                    <option value="available">Available books</option>
+                    <option value="issued">Issued books</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>BOOK</th><th>AUTHOR</th><th>STATUS</th><th>ACTION</th></tr></thead>
+                    <tbody id="bookTableBody"></tbody>
+                </table>
+                <div id="emptyState" class="empty-state" hidden>No books found. Add a book or change your search.</div>
+            </div>
+        </section>
+        <footer>Library Book Tracker · Flask learning project</footer>
+    </main>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
